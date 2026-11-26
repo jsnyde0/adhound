@@ -1,0 +1,15 @@
+# A flat to rent in Ghent, two bedrooms or more, up to 850 euro a month, on Immoweb.
+# Run with a work folder outside this repo:
+#   adhound run examples/flat-ghent-immoweb --work /tmp/adhound/flat
+site = "immoweb"
+urls = ["https://www.immoweb.be/en/search/apartment/for-rent/gent/9000?minBedroomCount=2&maxPrice=850&orderBy=newest"]
+max_price = 850
+
+# Where the judge's model call goes. The default backend runs the claude command line on
+# your own subscription. `adhound run ... --backend endpoint` uses the endpoint below: any
+# OpenAI-compatible router; set ADHOUND_BASE_URL and ADHOUND_API_KEY in the environment.
+[model]
+backend = "command"
+base_url_env = "ADHOUND_BASE_URL"
+model = "openai/gpt-4o-mini"
+api_key_env = "ADHOUND_API_KEY"

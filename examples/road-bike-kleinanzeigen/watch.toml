@@ -1,0 +1,21 @@
+# A used road bike in Hamburg, 150-400 euro, on Kleinanzeigen.
+# Run with a work folder outside this repo:
+#   adhound run examples/road-bike-kleinanzeigen --work /tmp/adhound/bike
+site = "kleinanzeigen"
+# A plain search, on purpose. Kleinanzeigen can narrow a search by price in the URL itself
+# (a /preis:150:400/ path part), which gives fewer and better-aimed results, but its
+# robots.txt disallows that URL shape for crawlers (README, "Terms of the sites"). So this
+# example fetches the plain search and lets max_price below cut the rest after the fetch.
+# What you put in your own watch is your call.
+urls = ["https://www.kleinanzeigen.de/s-fahrraeder/hamburg/rennrad/k0c217l9409r10"]
+max_price = 400
+drop_words = ["rahmen", "frame", "laufradsatz", "schaltgruppe", "brille", "defekt"]
+
+# Where the judge's model call goes. The default backend runs the claude command line on
+# your own subscription. `adhound run ... --backend endpoint` uses the endpoint below: any
+# OpenAI-compatible router; set ADHOUND_BASE_URL and ADHOUND_API_KEY in the environment.
+[model]
+backend = "command"
+base_url_env = "ADHOUND_BASE_URL"
+model = "openai/gpt-4o-mini"
+api_key_env = "ADHOUND_API_KEY"

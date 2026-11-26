@@ -1,0 +1,15 @@
+# A room in a shared flat in Leipzig, up to 400 euro a month, on WG-Gesucht.
+# Run with a work folder outside this repo:
+#   adhound run examples/room-leipzig-wg-gesucht --work /tmp/adhound/room
+site = "wg_gesucht"
+urls = ["https://www.wg-gesucht.de/wg-zimmer-in-Leipzig.77.0.1.0.html"]
+max_price = 400
+
+# Where the judge's model call goes. The default backend runs the claude command line on
+# your own subscription. `adhound run ... --backend endpoint` uses the endpoint below: any
+# OpenAI-compatible router; set ADHOUND_BASE_URL and ADHOUND_API_KEY in the environment.
+[model]
+backend = "command"
+base_url_env = "ADHOUND_BASE_URL"
+model = "openai/gpt-4o-mini"
+api_key_env = "ADHOUND_API_KEY"

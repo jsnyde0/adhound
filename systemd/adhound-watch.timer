@@ -1,0 +1,17 @@
+# Runs adhound-watch.service on a schedule. Enable with:
+#   systemctl --user enable --now adhound-watch.timer
+# Keep runs a few hours apart: each run fetches the search pages again.
+# A user timer runs only while you are logged in; on a machine where you are not,
+# run once: loginctl enable-linger "$USER"
+[Unit]
+Description=adhound watch: schedule
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+OnCalendar=*-*-* 13:00:00
+OnCalendar=*-*-* 19:00:00
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

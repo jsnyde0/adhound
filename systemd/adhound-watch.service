@@ -1,0 +1,21 @@
+# One adhound watch as a systemd user service. Copy to ~/.config/systemd/user/, rename
+# per watch if you have several (adhound-<watch>.service + .timer), and fill in the paths.
+[Unit]
+Description=adhound watch: run one watch folder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# The command backend runs `claude`; put the folder it lives in on PATH
+# (`command -v claude` shows it).
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+# Endpoint backend only: a file you keep yourself holding lines such as
+# ADHOUND_BASE_URL=... and ADHOUND_API_KEY=... (chmod 600). The leading - makes it optional.
+# The key must hold no whitespace or control characters; adhound refuses it before any request.
+EnvironmentFile=-%h/.config/adhound/env
+# Fill in: the path of uv (`command -v uv`), your adhound checkout, and your watch folder
+# (outside the checkout).
+# With adhound installed by `uv tool install`, use: ExecStart=%h/.local/bin/adhound run <watch folder>
+ExecStart=/usr/bin/uv run --project %h/code/adhound adhound run %h/watches/road-bike
+TimeoutStartSec=3600

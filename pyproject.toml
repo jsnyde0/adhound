@@ -1,0 +1,37 @@
+[project]
+name = "adhound"
+version = "0.1.0"
+description = "Watch listing sites, pass on new or changed listings, and judge them against a goal file"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+scrape = [
+    "beautifulsoup4>=4.12",
+    "fetch-ladder @ git+https://github.com/jsnyde0/fetch-ladder@b65c69ac340393a6ad1901ca285038e727f1ed3c",
+]
+
+[project.scripts]
+adhound = "adhound.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adhound"]
+
+[dependency-groups]
+dev = [
+    "adhound[scrape]",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
